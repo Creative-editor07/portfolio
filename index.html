@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Bootstrap 5 + Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Font (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap"
+        rel="stylesheet">
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <title>Attractive Portfolio · 10+ sections</title>
+    <style>
+        /* ----- GLOBAL RESET & BEST CSS PROPERTIES ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #f9faff 0%, #eef2f9 100%);
+            min-height: 100vh;
+            color: #1a1e2b;
+            scroll-behavior: smooth;
+            line-height: 1.6;
+        }
+
+        /* glassmorphism + soft shadows */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px) saturate(180%);
+            -webkit-backdrop-filter: blur(12px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 20px 40px -12px rgba(0, 20, 40, 0.15), 0 8px 24px -8px rgba(0, 0, 0, 0.05);
+            border-radius: 2rem;
+            transition: all 0.25s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 30px 50px -16px rgba(0, 40, 80, 0.25);
+            border-color: rgba(255, 255, 255, 0.9);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #2563eb, #7c3aed, #db2777);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            color: white;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: 0 12px 28px -8px rgba(37, 99, 235, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.03) rotate(1deg);
+            box-shadow: 0 20px 40px -8px rgba(37, 99, 235, 0.5);
+        }
+
+        .animated-underline {
+            position: relative;
+            display: inline-block;
+        }
+
+        .animated-underline::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(90deg, #2563eb, #7c3aed);
+            border-radius: 4px;
+            transition: width 0.4s ease;
+        }
+
+        .animated-underline:hover::after {
+            width: 100%;
+        }
+
+        .skill-badge {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            padding: 0.65rem 1.4rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #1e293b;
+            box-shadow: 0 6px 12px -6px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease;
+        }
+
+        .skill-badge:hover {
+            background: white;
+            transform: scale(1.05);
+            box-shadow: 0 12px 24px -12px rgba(37, 99, 235, 0.25);
+            border-color: #2563eb;
+            color: #2563eb;
+        }
+
+        .icon-box {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            font-size: 1.8rem;
+            color: #2563eb;
+            transition: all 0.2s ease;
+        }
+
+        .icon-box:hover {
+            background: #2563eb;
+            color: white;
+            transform: translateY(-4px) scale(1.05);
+            border-color: #2563eb;
+        }
+
+        .work-img {
+            background: linear-gradient(145deg, #dbeafe, #c7d2fe);
+            height: 160px;
+            border-radius: 1.5rem 1.5rem 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #2563eb;
+            transition: all 0.2s ease;
+        }
+
+        .work-card:hover .work-img {
+            background: linear-gradient(145deg, #bfdbfe, #a5b4fc);
+        }
+
+        .btn-soft {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 60px;
+            padding: 0.6rem 1.8rem;
+            font-weight: 600;
+            color: #1e293b;
+            transition: all 0.2s ease;
+        }
+
+        .btn-soft:hover {
+            background: white;
+            border-color: #2563eb;
+            color: #2563eb;
+            transform: scale(1.03);
+            box-shadow: 0 12px 24px -12px #2563eb40;
+        }
+
+        .btn-primary-grad {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            border: none;
+            border-radius: 60px;
+            padding: 0.7rem 2.2rem;
+            font-weight: 600;
+            color: white;
+            transition: all 0.25s ease;
+            box-shadow: 0 12px 24px -10px #2563eb60;
+        }
+
+        .btn-primary-grad:hover {
+            transform: scale(1.04) translateY(-3px);
+            box-shadow: 0 20px 36px -12px #2563eb90;
+            background: linear-gradient(135deg, #1d4ed8, #6d28d9);
+            color: white;
+        }
+
+        section {
+            padding: 4rem 0;
+        }
+
+        .footer-link {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.2s;
+            margin: 0 0.75rem;
+        }
+
+        .footer-link:hover {
+            color: white;
+        }
+
+        .timeline-dot {
+            width: 16px;
+            height: 16px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 12px;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .glass-card {
+                border-radius: 1.5rem;
+            }
+        }
+
+        a {
+            text-decoration: none;
+            color: black;
+        }
+
+        section {
+            scroll-margin-top: 80px;
+            /* Navbar height */
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== NAVBAR (glass) ===== -->
+    <nav class="navbar navbar-expand-lg py-3 position-sticky top-0"
+        style="background: rgba(255,255,255,0.4); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.6); z-index: 999;">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4" href="#"><span class="gradient-text">✦</span> Zeenat</a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+                aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-1 gap-lg-2 flex-wrap">
+                    <li class="nav-item"><a class="nav-link fw-semibold px-3" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link fw-semibold px-3" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link fw-semibold px-3" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link fw-semibold px-3" href="#education">Education</a></li>
+                    <li class="nav-item"><a class="nav-link fw-semibold px-3" href="#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link fw-semibold px-3" href="#certifications">Certifications</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link fw-semibold px-3" href="#tech-expertise">Tech</a></li>
+                    <li class="nav-item"><a class="nav-link fw-semibold px-3" href="#achievements">Achievements</a></li>
+                    <li class="nav-item"><a class="nav-link fw-semibold px-3" href="#resume">Resume</a></li>
+                    <li class="nav-item"><a class="nav-link fw-semibold px-3" href="#experience">Experience</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HOME ===== -->
+    <section id="home" class="pt-5 pb-4">
+        <div class="container">
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-6 order-lg-1 order-2">
+                    <div class="glass-card p-4 p-xl-5">
+                        <span
+                            class="badge bg-primary bg-opacity-10 text-primary fw-semibold px-4 py-2 rounded-pill mb-3"
+                            style="background: rgba(37,99,235,0.12);">👋 available for hire</span>
+                        <h1 class="display-4 fw-bold mb-3">Zeenat Mulani</h1>
+                        <h3 class="fw-light mb-4" style="color: #334155;">Creative <span
+                                class="gradient-text fw-bold">UI/UX</span> &amp; Web developer</h3>
+                        <p class="lead mb-4" style="color: #475569;"></p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="Calculator.html" class="btn btn-primary-grad"><i
+                                    class="bi bi-briefcase me-2"></i>View my
+                                work</a>
+                            <a href="Vacation_form.html" class="btn btn-primary-grad"><i
+                                    class="bi bi-briefcase me-2"></i>View my
+                                work</a>
+                            <a href="reumenew.html" class="btn btn-soft"><i
+                                    class="bi bi-file-earmark-text me-2"></i>Resume</a>
+                        </div>
+                        <div class="mt-4 d-flex gap-4"><span><i class="bi bi-check-circle-fill text-primary me-1"></i>
+                                12+ projects</span><span><i class="bi bi-star-fill text-warning me-1"></i> 4.9 avg
+                                rating</span></div>
+                    </div>
+                </div>
+                <div class="col-lg-6 order-lg-2 order-1 text-center">
+                    <div class="glass-card p-3 d-inline-block rounded-5">
+                        <img src="Images/Zeenat.png" class="rounded-5 profile-img" style="width: 200px; height: 200px;">
+                    </div>
+                    <div class="mt-4 d-flex justify-content-center gap-3 flex-wrap">
+
+                        <span class="icon-box"><i class="bi bi-bootstrap"></i></span>
+                        <span class="icon-box"><i class="bi bi-github"></i></span>
+                        <span class="icon-box"><i class="bi bi-linkedin"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about" class="py-5" style="background: rgba(37,99,235,0.02);">
+        <div class="container">
+            <div class="text-center mb-5"><span
+                    class="badge bg-primary bg-opacity-10 text-primary px-4 py-2 rounded-pill fw-semibold">about</span>
+                <h2 class="display-5 fw-bold mt-2 animated-underline">Who <span class="gradient-text">I am</span></h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-8 mx-auto">
+                    <div class="glass-card p-5">
+                        <p class="lead">Hello, I am <b>Zeenat Mulani</b>, a passionate and
+                            dedicated <b>Third-Year Diploma student in Computer Engineering</b> with a strong interest
+                            in
+                            software development, web technologies, and emerging IT innovations.
+
+                            I have built a solid foundation in programming languages such as <b> C, C++, Java, and
+                                Python</b>, along with front-end web technologies including <b> HTML, CSS, Bootstrap,
+                                and
+                                JavaScript</b>. Through academic projects and hands-on learning, I have developed
+                            problem-solving abilities, logical thinking, and a keen eye for creating user-friendly and
+                            responsive web applications.
+
+                            I am a quick learner who enjoys exploring new technologies, enhancing technical skills, and
+                            working collaboratively in team environments. My goal is to pursue a successful career in
+                            the field of computer engineering, contribute to innovative software solutions, and
+                            continuously grow as a technology professional.
+
+                            I am enthusiastic about taking on new challenges and leveraging my knowledge and creativity
+                            to make a meaningful impact in the technology industry.
+                        </p>
+                        <div class="row mt-4 text-center">
+                            <div class="col-4"><span
+                                    class="fw-bold fs-4 gradient-text">Freshser</span><br><small>Years</small></div>
+                            <div class="col-4"><span
+                                    class="fw-bold fs-4 gradient-text">12+</span><br><small>Projects</small></div>
+                            <div class="col-4"><span
+                                    class="fw-bold fs-4 gradient-text">2+</span><br><small>Clients</small></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section id="skills" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5"><span
+                    class="badge bg-primary bg-opacity-10 text-primary px-4 py-2 rounded-pill fw-semibold">expertise</span>
+                <h2 class="display-5 fw-bold mt-2 animated-underline">My <span class="gradient-text">toolkit</span></h2>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-10">
+                    <div class="glass-card p-5">
+                        <div class="d-flex flex-wrap justify-content-center gap-3">
+                            <span class="skill-badge"><i class="bi bi-filetype-html me-1"></i> HTML5</span><span
+                                class="skill-badge"><i class="bi bi-filetype-css me-1"></i> CSS3 · Animations</span>
+                            <span class="skill-badge"><i class="bi bi-bootstrap me-1"></i> Bootstrap 5</span><span
+                                class="skill-badge"><i class="bi bi-filetype-js me-1"></i> JavaScript </span>
+                            <span class="skill-badge"><i class="bi bi-figma me-1"></i> Figma</span>
+                        </div>
+                        <hr class="my-4 opacity-25">
+                        <div class="row text-center">
+                            <div class="col-6 col-md-3 mb-2">
+                                <div class="fw-bold fs-4 gradient-text">96%</div><small>Design</small>
+                            </div>
+                            <div class="col-6 col-md-3 mb-2">
+                                <div class="fw-bold fs-4 gradient-text">92%</div><small>Frontend</small>
+                            </div>
+                            <div class="col-6 col-md-3 mb-2">
+                                <div class="fw-bold fs-4 gradient-text">88%</div><small>UI/UX</small>
+                            </div>
+                            <div class="col-6 col-md-3 mb-2">
+                                <div class="fw-bold fs-4 gradient-text">85%</div><small>Animation</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== EDUCATION ===== -->
+    <section id="education" class="py-5" style="background: rgba(37,99,235,0.02);">
+        <div class="container">
+            <div class="text-center mb-5"><span
+                    class="badge bg-primary bg-opacity-10 text-primary px-4 py-2 rounded-pill fw-semibold">learning</span>
+                <h2 class="display-5 fw-bold mt-2 animated-underline">Education <span
+                        class="gradient-text">journey</span></h2>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-6 ">
+                    <div class="glass-card p-4"><span class="timeline-dot"></span>
+                        <h5 class="fw-bold te">Third Year Diploma in Computer Engineering</h5>
+                        <p class="text-secondary">Shivaji Polytechnic College 2024-2027</p>
+                        <p>Focused on inclusive design, AR/VR interfaces, and design ethics.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section id="projects" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5"><span
+                    class="badge bg-primary bg-opacity-10 text-primary px-4 py-2 rounded-pill fw-semibold">featured</span>
+                <h2 class="display-5 fw-bold mt-2 animated-underline">Recent <span class="gradient-text">projects</span>
+                </h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card work-card h-100 d-flex flex-column">
+                        <div class="work-img"><i class="bi bi-window-stack"></i></div>
+                        <div class="p-4 flex-grow-1">
+                            <h5><a href="Calculator.html">Calculator</a></h5>
+
+                            <div class="d-flex gap-2 flex-wrap">
+                                <span class="skill-badge" style="padding:0.3rem 1rem;font-size:0.75rem;">JS</span>
+                                <span class="skill-badge"
+                                    style="padding:0.3rem 1rem;font-size:0.75rem;">Bootstrap</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card work-card h-100 d-flex flex-column">
+                        <div class="work-img"><i class="bi bi-phone"></i></div>
+                        <div class="p-4 flex-grow-1">
+                            <h5><a href="Student_registration.html">Student_registration</a> </h5>
+
+                            <div class="d-flex gap-2 flex-wrap"><span class="skill-badge"
+                                    style="padding:0.3rem 1rem;font-size:0.75rem;">Bootstrap</span><span
+                                    class="skill-badge" style="padding:0.3rem 1rem;font-size:0.75rem;">JavaScript</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card work-card h-100 d-flex flex-column">
+                        <div class="work-img"><i class="bi bi-bag"></i></div>
+                        <div class="p-4 flex-grow-1">
+                            <h5><a style="text-decoration: none;" href="Vacation_form.html">Vacation</a>
+                                <Form></Form>
+                            </h5>
+
+                            <div class="d-flex gap-2 flex-wrap"><span class="skill-badge"
+                                    style="padding:0.3rem 1rem;font-size:0.75rem;">HTML & CSS</span><span
+                                    class="skill-badge" style="padding:0.3rem 1rem;font-size:0.75rem;">Bootstrap</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CERTIFICATIONS ===== -->
+    <section id="certifications" class="py-5" style="background: rgba(37,99,235,0.02);">
+        <div class="container">
+            <div class="text-center mb-5"><span
+                    class="badge bg-primary bg-opacity-10 text-primary px-4 py-2 rounded-pill fw-semibold">credentials</span>
+                <h2 class="display-5 fw-bold mt-2 animated-underline">Certifications</h2>
+            </div>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="glass-card p-3 text-center"><i class="bi bi-award fs-1 gradient-text"></i>
+                        <h6 class="mt-2"><a href="Images/pdf2.pdf">Runner-up in District level Basketball </a></h6>
+                        <small class="text-secondary">2024</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card p-3 text-center"><i class="bi bi-award fs-1 gradient-text"></i>
+                        <h6 class="mt-2"><a href="Images/pdf5.pdf">Workshop in C programming</a></h6><small
+                            class="text-secondary">2025</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card p-3 text-center"><i class="bi bi-award fs-1 gradient-text"></i>
+                        <h6 class="mt-2"><a href="Images/pdf4.pdf">Code Mania Competition</a></h6><small
+                            class="text-secondary">2025</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TECHNICAL EXPERTISE ===== -->
+    <section id="tech-expertise" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5"><span
+                    class="badge bg-primary bg-opacity-10 text-primary px-4 py-2 rounded-pill fw-semibold">stack</span>
+                <h2 class="display-5 fw-bold mt-2 animated-underline">Technical <span
+                        class="gradient-text">expertise</span></h2>
+            </div>
+            <div class="row g-3 justify-content-center">
+                <div class="col-md-3 col-6">
+                    <div class="glass-card p-3 text-center"><i class="bi bi-code-slash fs-2 gradient-text"></i>
+                        <p class="fw-bold mb-0">Frontend</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <div class="glass-card p-3 text-center"><i class="bi bi-palette fs-2 gradient-text"></i>
+                        <p class="fw-bold mb-0">Design</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ACHIEVEMENTS ===== -->
+    <section id="achievements" class="py-5" style="background: rgba(37,99,235,0.02);">
+        <div class="container">
+            <div class="text-center mb-5"><span
+                    class="badge bg-primary bg-opacity-10 text-primary px-4 py-2 rounded-pill fw-semibold">milestones</span>
+                <h2 class="display-5 fw-bold mt-2 animated-underline">Achievements</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="glass-card p-4 text-center"><i class="bi bi-trophy fs-1 gradient-text"></i>
+                        <h5>Post of Creativity Co-ordinator</h5>
+
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card p-4 text-center"><i class="bi bi-people fs-1 gradient-text"></i>
+                        <h5>Post of Memebership of Interanl Complaint Commitee</h5>
+
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card p-4 text-center"><i class="bi bi-star fs-1 gradient-text"></i>
+                        <h5>Basket ball Runner-up</h5>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== RESUME ===== -->
+    <section id="resume" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5"><span
+                    class="badge bg-primary bg-opacity-10 text-primary px-4 py-2 rounded-pill fw-semibold">download</span>
+                <h2 class="display-5 fw-bold mt-2 animated-underline">Resume</h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="glass-card p-5 text-center"><i class="bi bi-file-pdf display-1 gradient-text"></i>
+                        <h4 class="mt-3">Zeenat Mulani-full resume</h4>
+                        <p class="text-secondary">Updated june 2026 · 2 pages</p><a href="reumenew.html"
+                            class="btn btn-primary-grad"><i class="bi bi-download me-2"></i>Download PDF</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== EXPERIENCE ===== -->
+    <section id="experience" class="py-5" style="background: rgba(37,99,235,0.02);">
+        <div class="container">
+            <div class="text-center mb-5"><span
+                    class="badge bg-primary bg-opacity-10 text-primary px-4 py-2 rounded-pill fw-semibold">career</span>
+                <h2 class="display-5 fw-bold mt-2 animated-underline">Experience</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="glass-card p-4"><span class="timeline-dot"></span>
+                        <h5>Fresher</h5>
+                        <p class="text-secondary">present</p>
+                        <p> Frontend development. </p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="glass-card p-4"><span class="timeline-dot"></span>
+                        <h5>Frontend Developer </h5>
+
+                        <p>Developed Projects using Frontend Technology. Improved performance by 40%.</p>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===== CONTACT ===== -->
+
+    <section id="contact" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="badge bg-primary bg-opacity-10 text-primary px-4 py-2 rounded-pill fw-semibold">
+                    Contact
+                </span>
+                <h2 class="display-5 fw-bold mt-2 animated-underline">
+                    Get In <span class="gradient-text">Touch</span>
+                </h2>
+            </div>
+
+            ```
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="glass-card p-5">
+
+                        <form action="https://formsubmit.co/mulanizeenat.07@gmail.com" method="POST">
+
+                            <!-- FormSubmit Security -->
+                            <input type="hidden" name="_captcha" value="true">
+                            <input type="hidden" name="_subject" value="New Portfolio Contact Message">
+                            <input type="hidden" name="_template" value="table">
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold">Full Name</label>
+                                    <input type="text" name="Name" class="form-control rounded-4 p-3"
+                                        placeholder="Enter your name" required>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold">Email Address</label>
+                                    <input type="email" name="Email" class="form-control rounded-4 p-3"
+                                        placeholder="Enter your email" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Subject</label>
+                                <input type="text" name="Subject" class="form-control rounded-4 p-3"
+                                    placeholder="Enter subject">
+                            </div>
+
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary-grad">
+                                    <i class="bi bi-send-fill me-2"></i>
+                                    Send Message
+                                </button>
+                            </div>
+
+                        </form>
+
+                        <hr class="my-4">
+
+                        <div class="row text-center">
+                            <div class="col-md-6 mb-3">
+                                <i class="bi bi-envelope-fill fs-4 text-primary"></i>
+                                <p class="mt-2 mb-0">mulanizeenat.07@gmail.com</p>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <i class="bi bi-telephone-fill fs-4 text-primary"></i>
+                                <p class="mt-2 mb-0">+91 95037 52308</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="gradient-bg py-4 mt-4">
+        <div class="container text-center">
+            <p class="mb-0 text-white-50">© 2026 Zeenat Mulani · crafted with <i
+                    class="bi bi-heart-fill text-danger"></i>
+                &amp; Bootstrap 5</p>
+            <div class="mt-2"><a href="#" class="footer-link"><i class="bi bi-instagram"></i></a><a href="#"
+                    class="footer-link"><i class="bi bi-twitter-x"></i></a><a href="#" class="footer-link"><i
+                        class="bi bi-github"></i></a><a href="#" class="footer-link"><i class="bi bi-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

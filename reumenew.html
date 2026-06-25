@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zeenat Mulani · Resume</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #d9e2ef 0%, #edf2f9 100%);
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 2rem 1.5rem;
+      line-height: 1.5;
+      color: #1a2636;
+    }
+
+    /* main card – premium look with vibrant accent */
+    .resume-card {
+      max-width: 1050px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 36px;
+      box-shadow: 0 30px 60px -15px rgba(0, 20, 40, 0.25), 0 10px 25px -8px rgba(0, 0, 0, 0.08);
+      display: grid;
+      grid-template-columns: 32% 68%;
+      overflow: hidden;
+      transition: all 0.2s ease;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(2px);
+    }
+
+    /* ---------- LEFT PANEL: deep indigo + warm accent ---------- */
+    .left-panel {
+      background: linear-gradient(160deg, #0d1b2a 0%, #1b2f44 100%);
+      color: #eef4fc;
+      padding: 2.2rem 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+      position: relative;
+    }
+
+    /* subtle decorative line */
+    .left-panel::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 10%;
+      height: 80%;
+      width: 4px;
+      background: linear-gradient(to bottom, #f4b942, #f2a73b, #f4b942);
+      border-radius: 8px;
+      opacity: 0.6;
+    }
+
+    .profile-header {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 1.2rem;
+    }
+
+    .profile-header h1 {
+      font-size: 2.3rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: white;
+      line-height: 1.1;
+      margin-bottom: 0.4rem;
+    }
+
+    .profile-header h1 span {
+      color: #f4b942;
+    }
+
+    .profile-header .subhead {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #cbdae9;
+      letter-spacing: 0.2px;
+      border-left: 4px solid #f4b942;
+      padding-left: 0.9rem;
+      background: rgba(244, 185, 66, 0.08);
+      border-radius: 0 12px 12px 0;
+      padding: 0.3rem 0.9rem;
+      display: inline-block;
+    }
+
+    .section-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      font-weight: 700;
+      color: #f4b942;
+      margin-bottom: 0.9rem;
+      border-bottom: 1px solid rgba(244, 185, 66, 0.2);
+      padding-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-title i {
+      color: #f4b942;
+      font-size: 1rem;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 0.7rem;
+      font-size: 0.92rem;
+      color: #d3def0;
+    }
+
+    .info-item i {
+      width: 1.3rem;
+      color: #f4b942;
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    .info-item a {
+      color: #d3def0;
+      text-decoration: none;
+      transition: 0.2s;
+      border-bottom: 1px dotted transparent;
+    }
+
+    .info-item a:hover {
+      color: #f4b942;
+      border-bottom-color: #f4b942;
+    }
+
+    .info-item .address {
+      font-style: normal;
+      line-height: 1.4;
+    }
+
+    .left-panel .plain-list {
+      list-style: none;
+      margin-top: 0.2rem;
+    }
+
+    .left-panel .plain-list li {
+      margin-bottom: 0.6rem;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      color: #d3def0;
+    }
+
+    .left-panel .plain-list li::before {
+      content: "◆";
+      color: #f4b942;
+      font-size: 0.7rem;
+    }
+
+    .badge-skill {
+      background: rgba(244, 185, 66, 0.12);
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #f0e9d8;
+      display: inline-block;
+      border: 1px solid rgba(244, 185, 66, 0.2);
+      letter-spacing: 0.3px;
+      transition: 0.15s;
+    }
+
+    .badge-skill:hover {
+      background: rgba(244, 185, 66, 0.2);
+      color: white;
+      transform: scale(1.02);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.25rem;
+    }
+
+    .declaration-box {
+      margin-top: 0.4rem;
+      font-size: 0.9rem;
+      color: #d3def0;
+      line-height: 1.6;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 0.9rem 1.2rem;
+      border-radius: 18px;
+      border-left: 4px solid #f4b942;
+      backdrop-filter: blur(4px);
+    }
+
+    .declaration-box p {
+      margin-bottom: 0.3rem;
+    }
+
+    .date-place {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #b8cbdf;
+      margin-top: 0.5rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding-top: 0.6rem;
+    }
+
+    /* ---------- RIGHT PANEL: warm off-white + subtle gold accents ---------- */
+    .right-panel {
+      padding: 2.2rem 2.2rem 2rem 2.2rem;
+      background: #fafcff;
+      display: flex;
+      flex-direction: column;
+      gap: 1.6rem;
+    }
+
+    .right-section-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+      color: #1b2f44;
+      border-bottom: 3px solid #f4b942;
+      padding-bottom: 0.4rem;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .right-section-title i {
+      color: #f4b942;
+      font-size: 1.1rem;
+      width: 1.6rem;
+      background: rgba(244, 185, 66, 0.1);
+      padding: 0.2rem;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .career-text {
+      font-size: 0.95rem;
+      color: #1f334b;
+      line-height: 1.7;
+      background: #f5f8fe;
+      padding: 0.8rem 1.4rem;
+      border-radius: 20px;
+      border-left: 4px solid #f4b942;
+      box-shadow: inset 0 1px 4px rgba(0,0,0,0.02);
+    }
+
+    .edu-block {
+      background: #f5f8fe;
+      padding: 0.8rem 1.4rem;
+      border-radius: 20px;
+      border: 1px solid #e9eff8;
+      transition: 0.15s;
+    }
+
+    .edu-block strong {
+      font-weight: 700;
+      color: #0d1b2a;
+    }
+
+    .edu-block .highlight {
+      background: #f4b942;
+      color: #0d1b2a;
+      padding: 0.15rem 0.7rem;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 0.7rem;
+      letter-spacing: 0.5px;
+    }
+
+    .project-list, .achievement-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .project-list li, .achievement-list li {
+      margin-bottom: 0.6rem;
+      padding-left: 1.8rem;
+      position: relative;
+      font-size: 0.93rem;
+      color: #1f334b;
+    }
+
+    .project-list li::before {
+      content: "🖥️";
+      position: absolute;
+      left: 0;
+      font-size: 1rem;
+      opacity: 0.8;
+    }
+
+    .achievement-list li::before {
+      content: "⭐";
+      position: absolute;
+      left: 0;
+      font-size: 1rem;
+      opacity: 0.8;
+    }
+
+    .achievement-list li mark {
+      background: #f4b94230;
+      color: #1b2f44;
+      font-weight: 600;
+      padding: 0 0.4rem;
+      border-radius: 6px;
+      border-bottom: 2px solid #f4b942;
+    }
+
+    /* ---------- GALLERY: vibrant cards ---------- */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.9rem;
+      margin-top: 0.2rem;
+    }
+
+    .gallery-item {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      transition: 0.25s ease;
+      border: 1px solid #eef3fc;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 28px -12px rgba(0, 20, 40, 0.2);
+      border-color: #f4b942;
+    }
+
+    .gallery-item .placeholder-img {
+      height: 85px;
+      background: linear-gradient(145deg, #eaf0fa, #dce6f2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      color: #1b2f44;
+      transition: 0.2s;
+    }
+
+    .gallery-item:hover .placeholder-img {
+      background: linear-gradient(145deg, #f4e9d0, #f0dbb8);
+    }
+
+    .gallery-item .caption {
+      padding: 0.5rem 0.3rem 0.6rem;
+      text-align: center;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #1b2f44;
+      background: white;
+      border-top: 1px solid #f0f5fe;
+      text-transform: uppercase;
+    }
+
+    .gallery-item .caption i {
+      color: #f4b942;
+      margin-right: 4px;
+    }
+
+    /* extra micro section */
+    .micro-interests {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.5rem;
+      font-size: 0.8rem;
+      color: #1f334b;
+      background: #f5f8fe;
+      padding: 0.6rem 1.2rem;
+      border-radius: 40px;
+      border: 1px solid #e9eff8;
+    }
+
+    .micro-interests span i {
+      color: #f4b942;
+      width: 1.2rem;
+    }
+
+    /* responsive */
+    @media (max-width: 780px) {
+      .resume-card {
+        grid-template-columns: 1fr;
+        border-radius: 28px;
+      }
+      .left-panel::after {
+        display: none;
+      }
+      .left-panel {
+        padding: 1.8rem;
+      }
+      .right-panel {
+        padding: 1.8rem;
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .profile-header h1 {
+        font-size: 2rem;
+      }
+    }
+
+    /* unique color touches */
+    .profile-extra {
+      color: #b8cbdf;
+      font-size: 0.8rem;
+      margin-top: 6px;
+    }
+    .small-meta {
+      font-size: 0.75rem;
+      color: #617b99;
+      font-weight: 400;
+      background: #eef4fc;
+      padding: 0.05rem 0.6rem;
+      border-radius: 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="resume-card">
+    <!-- LEFT PANEL -->
+    <div class="left-panel">
+      <div class="profile-header">
+        <h1>ZEENAT <span>MULANI</span></h1>
+        <div class="subhead"><i class="fas fa-code" style="margin-right: 8px;"></i> Diploma · Computer Engineering</div>
+        <div class="profile-extra"><i class="fas fa-graduation-cap" style="margin-right: 6px; color: #f4b942;"></i> Second year · MSBTE</div>
+      </div>
+
+      <div>
+        <div class="section-title"><i class="fas fa-user-circle"></i> Personal</div>
+        <div class="info-item"><i class="fas fa-user"></i> Zeenat Firoj Mulani</div>
+        <div class="info-item"><i class="fas fa-envelope"></i> <a href="mailto:mulanizeenat.07@gmail.com">mulanizeenat.07@gmail.com</a></div>
+        <div class="info-item"><i class="fas fa-phone-alt"></i> <a href="tel:+919503752308">9503752308</a></div>
+        <div class="info-item"><i class="fas fa-calendar-alt"></i> 03/11/2008</div>
+        <div class="info-item"><i class="fas fa-map-pin"></i> <span class="address">At Post Alrain Nagar, Sangola, <br>Tal. Sangola, Dist. Solapur</span></div>
+      </div>
+
+      <div>
+        <div class="section-title"><i class="fas fa-laptop-code"></i> Technical Skills</div>
+        <div class="skill-tags">
+          <span class="badge-skill">HTML5</span>
+          <span class="badge-skill">CSS3</span>
+          <span class="badge-skill">JavaScript</span>
+          <span class="badge-skill">C Programming</span>
+          <span class="badge-skill">MS Office</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-title"><i class="fas fa-trophy"></i> Achievements</div>
+        <ul class="plain-list">
+          <li><i class="fas fa-check-circle" style="color: #f4b942; width: 1.2rem;"></i> First class with Distinction (FY)</li>
+          <li><i class="fas fa-certificate" style="color: #f4b942; width: 1.2rem;"></i> "Intro to Computer" – online course</li>
+          <li><i class="fas fa-microphone" style="color: #f4b942; width: 1.2rem;"></i> State level Technical Paper Presentation</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="section-title"><i class="fas fa-file-signature"></i> Declaration</div>
+        <div class="declaration-box">
+          <p><i class="fas fa-quote-left" style="color: #f4b942; margin-right: 6px;"></i> I hereby declare that the above information is true and correct to the best of my knowledge.</p>
+          <div class="date-place">
+            <span><i class="far fa-calendar-alt" style="margin-right: 6px;"></i> 03/06/2026</span>
+            <span><i class="fas fa-location-dot" style="margin-right: 6px;"></i> Sangola</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right-panel">
+      <!-- CAREER OBJECTIVE -->
+      <div>
+        <div class="right-section-title"><i class="fas fa-bullseye"></i> Career Objective</div>
+        <div class="career-text">
+          <i class="fas fa-quote-right" style="float: right; opacity: 0.2; font-size: 1.6rem;"></i>
+          To build a successful career in Computer Engineering by utilizing my technical knowledge and skills while continuing to learn and grow.
+        </div>
+      </div>
+
+      <!-- EDUCATION -->
+      <div>
+        <div class="right-section-title"><i class="fas fa-university"></i> Education</div>
+        <div class="edu-block">
+          <div style="display: flex; justify-content: space-between; flex-wrap: wrap; align-items: baseline;">
+            <span><strong>Diploma in Computer Engineering</strong> <span class="highlight">Second Year</span></span>
+            <span style="font-weight: 700; color: #0d1b2a; background: #f4b94230; padding: 0.1rem 0.8rem; border-radius: 30px;">89.41%</span>
+          </div>
+          <div style="margin-top: 8px; font-size: 0.9rem; color: #2b4a6e;">
+            <i class="fas fa-building" style="width: 1.3rem; color: #f4b942;"></i> Shivaji Polytechnic College, Sangola <br>
+            <i class="fas fa-graduation-cap" style="width: 1.3rem; color: #f4b942;"></i> MSBTE, Mumbai 
+          </div>
+        </div>
+      </div>
+
+      <!-- ACADEMIC PROJECTS -->
+      <div>
+        <div class="right-section-title"><i class="fas fa-project-diagram"></i> Academic Projects</div>
+        <ul class="project-list">
+          <li>Student Information System <span class="small-meta">HTML, CSS</span></li>
+          <li>Calculator <span class="small-meta">C language</span></li>
+          <li>Digital Clock <span class="small-meta">JavaScript</span></li>
+        </ul>
+      </div>
+
+      <!-- ACHIEVEMENTS (expanded) -->
+      <div>
+        <div class="right-section-title"><i class="fas fa-medal"></i> Highlights</div>
+        <ul class="achievement-list">
+          <li>Secured first class with Distinction in First Year</li>
+          <li>Completed <strong>"Introduction to Computer"</strong> online course</li>
+          <li>Participated in <mark>State level Technical Paper Presentation</mark></li>
+        </ul>
+      </div>
+
+      <!-- ========== GALLERY ========== -->
+      <div>
+        <div class="right-section-title"><i class="fas fa-images"></i> Project Gallery</div>
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <div class="placeholder-img">📋</div>
+            <div class="caption"><i class="fas fa-file-alt"></i> Student Info</div>
+          </div>
+          <div class="gallery-item">
+            <div class="placeholder-img">🧮</div>
+            <div class="caption"><i class="fas fa-calculator"></i> Calculator</div>
+          </div>
+          <div class="gallery-item">
+            <div class="placeholder-img">⏰</div>
+            <div class="caption"><i class="fas fa-clock"></i> Digital Clock</div>
+          </div>
+          <div class="gallery-item">
+            <div class="placeholder-img">📊</div>
+            <div class="caption"><i class="fas fa-chart-pie"></i> Dashboard UI</div>
+          </div>
+          <div class="gallery-item">
+            <div class="placeholder-img">📱</div>
+            <div class="caption"><i class="fas fa-mobile-alt"></i> Mobile App</div>
+          </div>
+          <div class="gallery-item">
+            <div class="placeholder-img">🌐</div>
+            <div class="caption"><i class="fas fa-globe"></i> Web Layout</div>
+          </div>
+        </div>
+        <div style="font-size: 0.7rem; color: #7a94b0; margin-top: 0.5rem; text-align: right; opacity: 0.8; letter-spacing: 0.3px;">
+          <i class="fas fa-mouse-pointer" style="color: #f4b942;"></i> hover to preview
+        </div>
+      </div>
+
+      <!-- micro interests -->
+      <div class="micro-interests">
+        <span><i class="fas fa-code"></i> Web Enthusiast</span>
+        <span><i class="fas fa-brain"></i> Problem solving</span>
+        <span><i class="fas fa-pencil-alt"></i> Technical writing</span>
+        <span><i class="fas fa-users"></i> Team collaboration</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
